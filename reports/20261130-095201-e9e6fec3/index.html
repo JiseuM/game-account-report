@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>游戏账号交易 · 移动端发布流程竞品分析（2026-11-30 · v1.6 第十四轮）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --ink:#111418; --ink2:#4b5563; --ink3:#8b94a3;
+    --line:#e6e9ef; --card:#ffffff; --accent:#1f6feb; --accent2:#e5484d;
+    --ok:#1a7f37; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.75;}
+  a{color:var(--accent);text-decoration:none}
+  aside{position:fixed;left:0;top:0;bottom:0;width:252px;background:#fff;border-right:1px solid var(--line);
+    padding:26px 18px 24px;overflow-y:auto;z-index:10}
+  aside h1{font-size:15px;margin:0 0 4px;letter-spacing:.2px}
+  aside .sub{font-size:12px;color:var(--ink3);margin-bottom:18px}
+  aside nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink2);font-size:13.5px;
+    border-left:2px solid transparent;margin-bottom:2px}
+  aside nav a:hover{background:#f3f5f8;color:var(--ink)}
+  aside nav a.active{background:#eef4ff;color:#1a4fb4;border-left-color:var(--accent);font-weight:600}
+  aside .meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.9}
+  main{margin-left:252px;padding:38px 46px 90px;max-width:1080px}
+  header.hero{background:linear-gradient(135deg,#101828,#1f2937 55%,#2b3648);color:#fff;border-radius:16px;
+    padding:30px 34px;margin-bottom:26px}
+  header.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px}
+  header.hero p{margin:0;color:#c7d0dd;font-size:13.5px}
+  .tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .tags span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+    padding:3px 10px;border-radius:999px;font-size:12px;color:#e3e9f2}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:22px;scroll-margin-top:16px}
+  h2{font-size:19px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h2 .num{color:var(--ink3);font-weight:600;margin-right:8px;font-size:14px}
+  h3{font-size:15.5px;margin:22px 0 8px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:4px 0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 4px}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .v{font-size:24px;font-weight:700;letter-spacing:.4px}
+  .kpi .l{font-size:12px;color:var(--ink3);margin-top:2px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:13.4px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f7f8fa;font-weight:600;color:#2b3440}
+  tbody tr:nth-child(even){background:#fcfcfd}
+  .fig{margin:16px 0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fig.two{grid-template-columns:repeat(2,1fr)}
+  .fig figure{margin:0;background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+  .fig img{width:100%;display:block;border-radius:8px;border:1px solid #eceff4;background:#fff}
+  .fig figcaption{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.6}
+  .note{border-left:3px solid var(--accent);background:#f4f8ff;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.6px}
+  .warn{border-left:3px solid var(--warn);background:#fffaf0;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.6px}
+  .bad{border-left:3px solid var(--accent2);background:#fff5f5;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.6px}
+  code{background:#f2f4f7;padding:1px 6px;border-radius:5px;font-size:12.6px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);background:#fff}
+  .pill.red{color:#b42318;border-color:#fecdca;background:#fef3f2}
+  .pill.orange{color:#b54708;border-color:#fed7aa;background:#fffaeb}
+  .pill.green{color:#067647;border-color:#abefc6;background:#ecfdf3}
+  .pill.grey{color:#475467;border-color:#e4e7ec;background:#f9fafb}
+  .eval{background:#fbfcfe;border:1px dashed #cbd6e6;border-radius:12px;padding:12px 16px;margin:14px 0 6px}
+  .eval-h{font-size:11.5px;color:#5b6b82;letter-spacing:1.4px;font-weight:600;margin-bottom:6px}
+  .scores{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#475467;margin-bottom:6px}
+  .scores b{font-size:15px;color:#1a4fb4;margin-left:4px;font-variant-numeric:tabular-nums}
+  .scores b.low{color:#b42318}
+  .scores b.mid{color:#b45309}
+  .scores b.high{color:#067647}
+  .scores b.na{color:#8b94a3}
+  .eval p{margin:2px 0 0;font-size:13.4px}
+  footer{color:var(--ink3);font-size:12px;text-align:center;padding:8px 0 0}
+  @media print{
+    aside{display:none} main{margin:0;padding:0;max-width:none}
+    section{break-inside:avoid;border:none;padding:0 0 12px}
+    header.hero{background:#1f2937 !important;-webkit-print-color-adjust:exact}
+  }
+  @media (max-width:820px){
+    aside{position:static;width:auto;border-right:none;border-bottom:1px solid var(--line)}
+    main{margin:0;padding:20px 16px 60px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .fig,.fig.two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>移动端发布流程竞品分析</h1>
+  <div class="sub">v1.6 · 第十四轮<br>执行日 2026-11-30</div>
+  <nav id="toc">
+    <a href="#s0">00 概览与关键结论</a>
+    <a href="#s1">01 方法与边界</a>
+    <a href="#s2">02 入口与准入</a>
+    <a href="#s3">03 字段顺序与命名</a>
+    <a href="#s4">04 字段联动</a>
+    <a href="#s5">05 校验与报错</a>
+    <a href="#s6">06 逆流程</a>
+    <a href="#s7">07 视觉</a>
+    <a href="#s8">08 结论与建议</a>
+    <a href="#s9">09 覆盖与受阻</a>
+    <a href="#s10">10 证据索引</a>
+  </nav>
+  <div class="meta">
+    对象：7881 / 盼之 pzds / 螃蟹 pxb7<br>
+    范围：APP·H5 移动端<br>
+    采样：王者荣耀、无畏契约、超自然行动组<br>
+    0 发布 · 0 下单 · 0 支付
+  </div>
+</aside>
+<main>
+  <header class="hero">
+    <h1>游戏账号交易 · 移动端发布流程竞品分析</h1>
+    <p>第十四轮实采：首次在 7881 走通「我要卖 → 商品类型 → 运营商 → 交易类型 → 准入」全部前置层级，并进入王者荣耀「营地ID」与无畏契约「QQ扫码 / 掌瓦号」两条准入分支；盼之完成空值、非法值、长度截断与草稿写入复测；螃蟹因未登录，仅采到首页、登录准入与卖号页空壳。</p>
+    <div class="tags">
+      <span>采集 2026-11-30 09:27–09:52 CST</span>
+      <span>Chrome CDP 接管既有三标签页</span>
+      <span>视口 440×956 未改动</span>
+      <span>0 次点击最终发布</span>
+    </div>
+  </header>
+
+  <section id="s0">
+    <h2><span class="num">00</span>概览与关键结论</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">2.4</b></span><span>盼之<b class="mid">3.4</b></span><span>螃蟹<b class="mid">3.0</b></span></div><p>7881 的入口层级首次被完整走通，但每条准入分支都以「无响应」收场；盼之表单可用、文案分场景，缺暂存与长度提示；螃蟹本轮未登录，评分只代表可见的入口与登录页。</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">3</div><div class="l">平台均以既有标签页接管，0 新建页面/窗口</div></div>
+      <div class="kpi"><div class="v">24</div><div class="l">本轮新增证据截图，正文内嵌 21 张</div></div>
+      <div class="kpi"><div class="v">5</div><div class="l">7881 本轮可复现的交互故障点</div></div>
+      <div class="kpi"><div class="v">0 / 0</div><div class="l">最终发布点击次数 / 写请求穿透次数</div></div>
+    </div>
+
+    <h3>四条关键结论</h3>
+    <ol>
+      <li><b>7881 的「我要卖」入口这次走通了，路径是 5 步。</b>根路径底部一级 Tab「我要卖」→ <code>/pages/sell/index</code> 游戏宫格 → <code>publish-one</code> 依次选择 商品类型 / 运营商 / 交易类型（仅「平台代发」一项）→ <code>quick-publish</code> 准入。此前多轮停在中途，本轮补齐了层级与步数。</li>
+      <li><b>7881 两条准入分支全部无响应，且二维码区是明显的渲染缺陷。</b>无畏契约 QQ 分支的二维码为灰色占位图，倒计时直接显示 <code>0NaN:0NaN</code>；点「点此刷新二维码」与「点击获取账号信息」在 3 秒观测窗口内 <b>0 个业务请求、0 条提示</b>，页面无任何变化。</li>
+      <li><b>7881 同一输入框两种命名、两套校验。</b>王者荣耀叫「营地ID」（非数字有遮罩提示），无畏契约同一位置叫「掌瓦号」（输入 <code>abc</code> 直接放行、按钮由灰变蓝并立即发起 <code>quick-pub/by-id/roles/task</code>）。命名与校验规则随游戏漂移，用户无法形成预期。</li>
+      <li><b>盼之的草稿键存在、但从不写入。</b><code>localStorage.releaseDraft</code> 恒为 <code>{"draftCaches":{}}</code>；填值后离开页面、刷新页面均未落盘，返回后输入清空，且全程无「是否保存草稿」的二次确认。</li>
+    </ol>
+    <div class="warn"><b>本轮受阻</b>：螃蟹标签页处于未登录态（<code>localStorage.user.userInfo</code> 为空），首页「我的」与卖号页 <code>SellAccount</code> 均不渲染表单，仅剩一张空白卡片与 <code>一键发布</code> 按钮。按要求不注册、不绕过，因此 03–06 章的螃蟹字段、联动、校验、逆流程本轮 <b>未采</b>，评分标注为「未采」。</div>
+  </section>
+
+  <section id="s1">
+    <h2><span class="num">01</span>方法与边界</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制（方法严谨度）</div><div class="scores"><span>7881<b class="mid">3.6</b></span><span>盼之<b class="high">4.0</b></span><span>螃蟹<b class="mid">3.2</b></span></div><p>三个标签页同视口、同截图口径；拦截规则本轮两次校正后读接口零误伤，但 7881 的鼠标事件通道依旧超时，只能退化为脚本事件，本身也可能影响结果。</p></div>
+    <h3>接管与合规</h3>
+    <ul>
+      <li>仅通过 <code>127.0.0.1:9222</code> 接管用户已打开的 7881（<code>h5.7881.com</code>）、盼之（<code>m7.pzds.com</code>）、螃蟹（<code>m1.pxb7.com</code>）三个标签页；未新建标签页、窗口或浏览器实例。</li>
+      <li>视口恒为 <code>440×956</code>、DPR 3；未使用 <code>Emulation.setDeviceMetricsOverride</code>、设备模拟或页面缩放；截图统一 <code>Page.captureScreenshot</code>（<code>captureBeyondViewport:false</code>）。</li>
+      <li>写接口拦截在 CDP <code>Fetch</code> 域完成：<code>POST/PUT/PATCH/DELETE</code> 且 URL 命中 <code>publish|save|create|submit|goods</code>，再排除读接口白名单（<code>list|query|detail|info|count|config|option|template|default|value|search|select|check|calc|preview|prompt|zone|auto|stats|statistic|monitor|find|trigger|flow</code>）后 <code>failRequest</code>；<code>OPTIONS</code> 一律放行。</li>
+      <li>本轮 0 次点击最终发布按钮、0 下单、0 支付；未勾选协议提交、未扫码、未登录。</li>
+    </ul>
+    <h3>拦截规则两次校正（重要边界）</h3>
+    <table>
+      <thead><tr><th>轮次</th><th>误拦对象</th><th>页面表现</th><th>校正</th></tr></thead>
+      <tbody>
+        <tr><td>初版</td><td><code>POST /basic/api/publish-game-search</code>（7881 游戏卡查询）</td><td>点游戏卡完全无响应，误以为入口不可点</td><td>白名单加入 <code>search</code></td></tr>
+        <tr><td>第二轮</td><td><code>POST /goods/publish/flow/shot</code>、<code>/goods/publish/flow/zone-prompt</code>（盼之表单配置）</td><td>盼之只剩「请选择区服信息」空壳，险些被记成产品缺陷</td><td>白名单加入 <code>flow|zone|prompt</code></td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>边界提示</b>：发布域接口普遍把「读配置」与「写商品」都放在 POST 上，URL 又共享 <code>publish/goods</code> 前缀，纯靠路径判定必然误伤。本轮因此两次修正规则，也说明这类平台前端把读写边界做得很模糊。</div>
+    <h3>输入通道与偏差</h3>
+    <p>7881 标签页 <code>Input.dispatchMouseEvent</code> / <code>dispatchTouchEvent</code> 持续超时，改用页面内 <code>.click()</code> 与合成事件完成交互（截图、视口、网络均未改变）；盼之的短按触摸同样超时一次，后续操作改用脚本点击；长度截断测试使用 <code>Input.insertText</code> 真实键入，避免脚本赋值绕过 <code>maxlength</code>。</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>入口与准入</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">2.3</b></span><span>盼之<b class="mid">3.4</b></span><span>螃蟹<b class="mid">3.5</b></span></div><p>7881 是「一级 Tab + 5 步选择 + 二次准入」，盼之两步到表单但准入即扫码授权，螃蟹首页干脆没有卖号 Tab、必须登录后才出现表单。</p></div>
+
+    <h3>7881：一级 Tab 进入，5 步到准入</h3>
+    <ol>
+      <li>根路径 <code>h5.7881.com</code> 顶部/底部分类含 <b>买账号 / 游戏币 / 我要卖 / 估账号 / 中介担保 / 我的</b>，「我要卖」是一级入口（1 步）。</li>
+      <li><code>/pages/sell/index</code>（标题「我要卖」）：10 款游戏卡，含王者荣耀、无畏契约，<b>不含超自然行动组</b>；页头「累计成交量行业领先」。</li>
+      <li><code>/pages/publish/publish-one/index?gameType&amp;gameId</code>：左列 商品类型 / 运营商 / 选择交易类型，右列随步骤切换选项（3–5 步）。</li>
+      <li>王者荣耀（<code>gameId=A2775</code>）商品类型「账号」、运营商 4 项（安卓QQ / 安卓微信 / 苹果QQ / 苹果微信）、交易类型仅「平台代发」。</li>
+      <li>准入页 <code>quick-publish?publishType=quickYingDi</code>：王者荣耀为「营地ID」，无畏契约为「QQ扫码 / 微信扫码 / 掌瓦号」。<b>全程无登录态、无实名、无保证金提示</b>。</li>
+    </ol>
+    <div class="fig">
+      <figure><img src="evidence/v15-7881-15-home.png" alt="7881 首页"><figcaption>01 根路径首页：「我要卖」为一级 Tab</figcaption></figure>
+      <figure><img src="evidence/v15-7881-01-sell-home.png" alt="7881 我要卖"><figcaption>02 我要卖页：10 款游戏，无超自然行动组</figcaption></figure>
+      <figure><img src="evidence/v15-7881-02-publish-entry.png" alt="7881 发布页"><figcaption>03 发布页：左列 3 个步骤，右列 4 个运营商</figcaption></figure>
+    </div>
+    <p>准入差异：王者荣耀需 10 位「王者营地」ID 并调用营地接口取角色；无畏契约端游走 QQ/微信扫码，微信分支文案另称「掌上无畏契约 ID（掌瓦ID）」。同一产品内出现「营地ID / 营地账号 / 掌瓦号 / 掌瓦ID」四套叫法。</p>
+
+    <h3>盼之：两步到表单，准入是扫码授权</h3>
+    <ul>
+      <li><code>/sell</code>（标题「我要卖」）：极速卖 / 秒到账、选择出售的游戏、2000+ 更多游戏、账号回收、免填信息一键上架。本次页面游戏图标为灰色占位（本机环境未加载出图片，<b>无法据此判断产品缺陷</b>）。</li>
+      <li><code>/sell/releaseV2?type=0</code>：王者荣耀·成品号，表单直接展开，字段为 账号类型 / 操作系统 / *截图方式（只读「上号截图」）/ 游戏账号 + 「授权上号」。</li>
+      <li>准入实质是「QQ 扫码授权」：文案明确「需QQ扫码授权，期间勿登录游戏，防止挤号中断」。<b>无登录态也可填写</b>，仅授权动作需要扫码。</li>
+    </ul>
+    <div class="fig two">
+      <figure><img src="evidence/v15-pz-01-sell-home.png" alt="盼之我要卖"><figcaption>04 盼之 /sell：图标占位（环境未加载）</figcaption></figure>
+      <figure><img src="evidence/v15-pz-02-release-form.png" alt="盼之发布表单"><figcaption>05 盼之 releaseV2：4 个字段 + 授权上号</figcaption></figure>
+    </div>
+
+    <h3>螃蟹：首页无卖号 Tab，登录是硬门槛</h3>
+    <ul>
+      <li>首页 <code>m1.pxb7.com</code>：底部导航仅 <b>首页 / 我要买 / 消息 / 我的</b>，<b>没有「我要卖」</b>；卖号只能从游戏格或「我的」进入，且右上角为「立即登录」。</li>
+      <li><code>/pages-center/SellAccount/index?gameId=10013</code>：页面标题「我要卖-信息填写」，但表单区只有一张空白卡片，底部固定 <code>一键发布</code>。</li>
+      <li>未登录时访问「我的」直接跳 <code>/pages/login/index</code>：验证码登录（+86 / 手机号）、「登录/注册」合一、协议《螃蟹交易游戏平台用户服务协议及规则》。</li>
+    </ul>
+    <div class="fig two">
+      <figure><img src="evidence/v15-pxb-03-home.png" alt="螃蟹首页"><figcaption>06 螃蟹首页：底部 4 个 Tab，无卖号入口</figcaption></figure>
+      <figure><img src="evidence/v15-pxb-02-login-gate.png" alt="螃蟹登录页"><figcaption>07 登录准入：验证码 + 登录即注册</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>字段顺序与命名</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">2.6</b></span><span>盼之<b class="mid">3.6</b></span><span>螃蟹<b class="na">未采</b></span></div><p>7881 的字段被拆成 3 个页面、顺序对用户不可见；盼之一屏 4 个字段、顺序清晰但缺「商品标题/价格/图片」；螃蟹本轮未登录，字段层无证据。</p></div>
+
+    <h3>7881：字段按「步骤」分布，命名随游戏漂移</h3>
+    <table>
+      <thead><tr><th>顺序</th><th>页面 / 步骤</th><th>字段名（页面原文）</th><th>控件与默认值</th><th>必填</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>publish-one 左列</td><td>商品类型</td><td>王者：账号；无畏：端游账号 / 套装赠送；默认未选</td><td>是</td></tr>
+        <tr><td>2</td><td>publish-one 左列</td><td>运营商</td><td>王者：安卓QQ / 安卓微信 / 苹果QQ / 苹果微信；无畏：QQ账号 / 微信账号</td><td>是</td></tr>
+        <tr><td>2'</td><td>publish-one 左列（仅端游）</td><td>游戏区 / 游戏服务器</td><td>下拉，默认「请选择」</td><td>是</td></tr>
+        <tr><td>3</td><td>publish-one 左列</td><td>选择交易类型</td><td>仅「平台代发」一项，无其他选项</td><td>是</td></tr>
+        <tr><td>4</td><td>quick-publish（准入）</td><td>营地ID / 掌瓦号</td><td>单行输入，placeholder「请填写您的营地ID」，maxlength 140</td><td>是</td></tr>
+        <tr><td>5</td><td>account-info（未达）</td><td>录入账号信息</td><td>依赖流程上下文，直达为空</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="fig two">
+      <figure><img src="evidence/v15-7881-04-carrier-qq.png" alt="7881 运营商已选"><figcaption>08 王者荣耀：商品类型→运营商→交易类型三步</figcaption></figure>
+      <figure><img src="evidence/v15-7881-09-valorant-publish-entry.png" alt="7881 无畏契约发布页"><figcaption>09 无畏契约：多出「游戏区/服务器」，运营商改称 QQ账号/微信账号</figcaption></figure>
+    </div>
+    <div class="bad"><b>命名分裂实例</b>：同一个营地/社区账号，7881 在王者荣耀叫「营地ID」，在无畏契约叫「掌瓦号」，提示正文却写「掌瓦ID」；盼之把外层授权方式直接叫「截图方式」；螃蟹叫「营地账号 / 游戏账号 / 工号-手机-邮箱」。三家共 7 种叫法，用户跨游戏迁移时几乎必然填错。</div>
+
+    <h3>盼之：一屏 4 个字段，缺价格与图片</h3>
+    <table>
+      <thead><tr><th>顺序</th><th>字段</th><th>控件</th><th>默认值</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>账号类型</td><td>单选 QQ / 微信</td><td>QQ</td><td>文案「游戏账号交易连同QQ或微信一并转让」</td></tr>
+        <tr><td>2</td><td>操作系统</td><td>单选 安卓QQ / 苹果QQ / 安卓Q抢先一区 / 抢先二区</td><td>安卓QQ</td><td>同一个下拉里混了「操作系统」与「大区」</td></tr>
+        <tr><td>3</td><td>* 截图方式</td><td>只读文本「上号截图」</td><td>上号截图</td><td>带必填星号却不可改，视觉上误导</td></tr>
+        <tr><td>4</td><td>游戏账号</td><td>textarea，maxlength 15</td><td>空</td><td>placeholder 为「请输入」，无格式示例</td></tr>
+        <tr><td>—</td><td>标题 / 价格 / 图片</td><td>—</td><td>—</td><td>授权成功后才出现，本轮未达</td></tr>
+      </tbody>
+    </table>
+    <div class="fig" style="grid-template-columns:1fr">
+      <figure><img src="evidence/v15-pz-03-form-full.png" alt="盼之完整表单"><figcaption>10 盼之字段顺序：账号类型 → 操作系统 → 截图方式（只读）→ 游戏账号 → 授权上号</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>字段联动</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="mid">3.0</b></span><span>盼之<b class="mid">3.2</b></span><span>螃蟹<b class="na">未采</b></span></div><p>7881 的联动是「左侧步骤驱动右侧选项」，但选完运营商后无法回退修改；盼之换账号类型会重算可用区服，但价格/费率联动在授权后，本轮不可见。</p></div>
+
+    <h3>7881：左列步骤与右列选项联动</h3>
+    <ul>
+      <li>选「账号」后右列自动切到 4 个运营商；选中运营商后右列立刻切成交易类型（本轮只有「平台代发」），同时左列出现红色标记与「发布账号 → 下单支付 → 客服验号 → 资料换绑 → 交易完成」流程条。</li>
+      <li>切换运营商需要点击左列回退，<b>本轮点击左侧「运营商」行没有回到运营商列表</b>，只能刷新页面重来（2 次复现）。</li>
+      <li>无畏契约端游额外插入「游戏区 / 游戏服务器」两个必填步骤，顺序在运营商之前。</li>
+    </ul>
+    <div class="fig two">
+      <figure><img src="evidence/v15-7881-03-carrier-selected.png" alt="7881 选完运营商"><figcaption>11 选运营商后右列自动变「平台代发」，左列打勾</figcaption></figure>
+      <figure><img src="evidence/v15-7881-14-zhangwa-invalid.png" alt="7881 掌瓦号非法值"><figcaption>12 掌瓦号填 abc：按钮由灰变蓝（无格式联动提示）</figcaption></figure>
+    </div>
+
+    <h3>盼之：账号类型驱动区服，价格层未达</h3>
+    <table>
+      <thead><tr><th>操作</th><th>本页观察到的变化</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>切换 账号类型 QQ ⇄ 微信</td><td>「操作系统」文案随类型变化，QQ 下为「安卓QQ/苹果QQ/安卓Q抢先一区/抢先二区」</td><td>联动存在，但把「操作系统」与「大区」揉进同一组选项，语义混淆</td></tr>
+        <tr><td>填写非法账号 456</td><td>无即时联动；点「授权上号」才出现行内红字</td><td>不做边输边校验</td></tr>
+        <tr><td>价格 / 费率 / 图片数量</td><td>授权成功后才出现</td><td>本轮未达（授权 404，见 06 章）</td></tr>
+      </tbody>
+    </table>
+    <div class="fig" style="grid-template-columns:1fr">
+      <figure><img src="evidence/v15-pz-04-input-456.png" alt="盼之输入456"><figcaption>13 盼之输入 456：输入阶段无任何提示，字段下方仍为授权说明</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>校验与报错</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">1.8</b></span><span>盼之<b class="mid">3.5</b></span><span>螃蟹<b class="na">未采</b></span></div><p>7881 对空值只有置灰、对常见非法值直接放行或永久转圈，是三家唯一「填错也不告诉你哪里错」的产品；盼之的文案清楚但只有一句话覆盖所有非法值。</p></div>
+
+    <h3>7881：空值零文案，非法值两套规则</h3>
+    <table>
+      <thead><tr><th>用例</th><th>输入</th><th>反馈</th><th>拦截位置</th></tr></thead>
+      <tbody>
+        <tr><td>空值</td><td>—</td><td>按钮 <code>#A0CFFF</code> + <code>opacity .4</code>，<b>无任何文案</b></td><td>按钮禁用态</td></tr>
+        <tr><td>王者·非数字</td><td><code>abc</code> / 含空格</td><td>遮罩「营地ID为数字，请确认输入框内是否包含其他类型字符或空格」，仅「去修改」可关</td><td>点击查询后弹层</td></tr>
+        <tr><td>无畏·非数字</td><td><code>abc</code></td><td><b>直接放行</b>：按钮变 <code>#2979FF</code>，立即发起 <code>quick-pub/by-id/roles/task</code></td><td>无前端校验</td></tr>
+        <tr><td>长度</td><td>5 位 / 10 位数字</td><td>无长度校验，直接进入「获取账号信息中」并长时间无结果</td><td>无</td></tr>
+        <tr><td>不存在的输入框焦点</td><td>输入框 <code>maxlength=140</code></td><td>无计数器、无剩余字数提示</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="fig two">
+      <figure><img src="evidence/v15-7881-05-yingdi-gate.png" alt="7881 营地ID空态"><figcaption>14 营地ID 空态：按钮浅蓝置灰，页面无一句「请输入」</figcaption></figure>
+      <figure><img src="evidence/v15-7881-11-valorant-noscan-error.png" alt="7881 未扫码点获取"><figcaption>15 未扫码点「点击获取账号信息」：0 请求、0 提示</figcaption></figure>
+    </div>
+    <div class="bad"><b>同一交互、两种结果</b>：同样是「填错格式」，王者荣耀给遮罩文案，无畏契约静默放行并真实发起任务请求。用户在同一产品的两个游戏间迁移时，无法建立稳定的「填错会怎样」预期。</div>
+
+    <h3>盼之：行内文案分场景，长度静默截断</h3>
+    <table>
+      <thead><tr><th>用例</th><th>输入</th><th>反馈文案</th><th>业务请求</th></tr></thead>
+      <tbody>
+        <tr><td>空值</td><td>—</td><td>字段下方红字「请输入游戏账号」</td><td>0</td></tr>
+        <tr><td>格式非法</td><td><code>456</code></td><td>红字「请填写正确的QQ账号」</td><td>0（仅埋点）</td></tr>
+        <tr><td>超长</td><td>20 位数字真实键入</td><td><b>无提示</b>，静默保留前 15 位</td><td>—</td></tr>
+        <tr><td>边界</td><td>9 位合法值</td><td>无前端提示，直接进入授权</td><td>授权链路（前轮 404）</td></tr>
+      </tbody>
+    </table>
+    <div class="fig two">
+      <figure><img src="evidence/v15-pz-05-empty-error.png" alt="盼之行内空值提示"><figcaption>16 空值：行内「请输入游戏账号」</figcaption></figure>
+      <figure><img src="evidence/v15-pz-06-qq-invalid.png" alt="盼之格式非法提示"><figcaption>17 456：行内「请填写正确的QQ账号」</figcaption></figure>
+    </div>
+    <div class="note"><b>方法提示</b>：本轮长度用例改用 <code>Input.insertText</code> 真实键入。脚本直接赋值可绕过 <code>maxlength</code>（会得到 20 位），会得出错误结论，已在前轮记录中纠偏。</div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>逆流程</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">1.8</b></span><span>盼之<b class="low">2.2</b></span><span>螃蟹<b class="na">未采</b></span></div><p>两家都没有「暂存」这件事：7881 刷新即回退到发布页，盼之刷新即清空且草稿键不落盘；盼之授权失败仍是返回首页丢表单。</p></div>
+
+    <table>
+      <thead><tr><th>逆流程场景</th><th>7881</th><th>盼之</th><th>螃蟹</th></tr></thead>
+      <tbody>
+        <tr><td>中途返回</td><td>浏览器后退回发布页，保留 游戏/运营商/交易类型，但右列停在展开态、下片空白</td><td>返回 <code>/sell</code> 首页，表单内容全丢，无二次确认</td><td>未采</td></tr>
+        <tr><td>刷新</td><td>回到当前步骤首屏，输入清空，无「已为你保留」提示</td><td>输入清空，回到完整空表单</td><td>未采</td></tr>
+        <tr><td>草稿 / 暂存</td><td>无</td><td><code>localStorage.releaseDraft</code> 恒为 <code>{"draftCaches":{}}</code>，离开/刷新均未写入</td><td>未采（前轮曾见「是否保存草稿」弹窗，本轮无法复现）</td></tr>
+        <tr><td>二次确认</td><td>无</td><td>无</td><td>未采</td></tr>
+        <tr><td>授权失败</td><td>「获取账号信息中」无超时、无失败文案、无取消（前轮 60 秒 0 请求）</td><td>合法账号点授权 → SPA 404「迷路啦，这个页面暂时找不到啦~」，后退回首页</td><td>未采</td></tr>
+        <tr><td>直达深层页</td><td>直接打开 <code>account-info</code> 只渲染出空表单容器（高度 0），依赖流程上下文</td><td>直接打开 releaseV2 可正常渲染</td><td>未登录直达卖号页只剩空壳</td></tr>
+      </tbody>
+    </table>
+    <div class="fig two">
+      <figure><img src="evidence/v15-7881-07-account-info.png" alt="7881 直达账号信息页"><figcaption>18 直达 account-info：仅「录入账号信息 / 下一步」，表单容器为空</figcaption></figure>
+      <figure><img src="evidence/v15-7881-06-supplement.png" alt="7881 补充信息页"><figcaption>19 直接打开 new-publish/index：只剩「账号信息 · 去填写」</figcaption></figure>
+    </div>
+    <div class="warn"><b>不能过度归因</b>：7881 直达页为空，可能是因为发布上下文（Vuex <code>publishInfo</code>）只在上游流程中写入，而非缺陷本身。但它确实意味着「用户在填单页刷新 = 回到空壳」，这与前轮「刷新清空」的结论一致。</div>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>视觉</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制</div><div class="scores"><span>7881<b class="low">2.5</b></span><span>盼之<b class="mid">3.0</b></span><span>螃蟹<b class="mid">3.2</b></span></div><p>三家主 CTA 都选了高饱和暖色，但白字对比度全部低于 WCAG AA 4.5:1；盼之唯一达标，代价是把主动作做成了白底红字的低权重按钮。</p></div>
+
+    <table>
+      <thead><tr><th>平台</th><th>首屏主色</th><th>主 CTA</th><th>对比度（白字/底色）</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>7881</td><td>米黄渐变 + 黑色标题 + 二次元吉祥物</td><td>「获取登陆账号信息」<code>linear-gradient(134deg,#FF931D,#FD790F 28%,#F85836)</code>，56px 高，圆角胶囊</td><td>2.22 / 2.65 / 3.26</td><td><span class="pill red">未达 AA</span></td></tr>
+        <tr><td>盼之</td><td>纯白卡 + 黑字 + 红色 <code>#E01B28</code> 作强调</td><td>「授权上号」白底红字描边，49px 高，圆角 9.4px</td><td>4.82</td><td><span class="pill orange">达 AA，但权重低</span></td></tr>
+        <tr><td>螃蟹</td><td>灰底 <code>#F4F5F7</code> + 橙色主色</td><td>「一键发布」<code>#FF8400</code> 白字，56px 高，全宽胶囊</td><td>2.46</td><td><span class="pill red">未达 AA</span></td></tr>
+      </tbody>
+    </table>
+    <div class="fig">
+      <figure><img src="evidence/v15-7881-10-valorant-gate.png" alt="7881 视觉"><figcaption>20 7881 准入页：灰白占位二维码 + <code>0NaN:0NaN</code> 红字倒计时</figcaption></figure>
+      <figure><img src="evidence/v15-7881-01-sell-home.png" alt="7881 我要卖视觉"><figcaption>21 7881 我要卖：米黄渐变、卡片描边、右上角搜索</figcaption></figure>
+      <figure><img src="evidence/v15-pxb-01-sell-form.png" alt="螃蟹卖号页视觉"><figcaption>22 螃蟹：空白卡 + 底部橙色全宽 CTA</figcaption></figure>
+    </div>
+    <div class="bad"><b>最刺眼的一处</b>：7881 准入页把「二维码过期时间还剩：<code>0NaN:0NaN</code>」用<b>红色</b>加粗展示，同一句在标题下再出现一次。红色通常在表达「已过期/失败」，而这里连数字都没有，用户会理解为「已失效且不可恢复」。</div>
+    <div class="note"><b>结构观察</b>：7881 用「左步骤 / 右选项」两栏，信息密度高但对移动端不友好（右侧只有 4 行选项，下方 600px 空白）；盼之是单列卡片，字段间距大、可读性好；螃蟹把 CTA 固定底部、表单独立滚动区，是三家里最符合移动端习惯的骨架。</div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>结论与建议</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制（结论可执行性）</div><div class="scores"><span>7881<b class="mid">2.8</b></span><span>盼之<b class="mid">3.6</b></span><span>螃蟹<b class="mid">3.0</b></span></div><p>7881 有明确、可落地的 5 个修复点；盼之需要补的是暂存与长度提示；螃蟹本轮证据不足，建议登录后复测。</p></div>
+
+    <h3>对 7881 的建议（按投入产出排序）</h3>
+    <ol>
+      <li><b>准入页必须有「失败态」。</b>「获取账号信息中」超过 10 秒即给出「网络较慢，正在重试 / 稍后再试 / 返回修改」，并提供取消按钮。当前 60 秒 0 请求、0 文案是全链路最致命的一处。</li>
+      <li><b>修复二维码与倒计时渲染。</b><code>0NaN:0NaN</code> 说明时间格式化拿到了空值；同时「点此刷新二维码」「点击获取账号信息」两个控件点击后 0 请求，需要排查事件绑定或初始化时序。</li>
+      <li><b>统一「营地/社区账号」的叫法与校验。</b>王者「营地ID」与无畏「掌瓦号」应为同一套组件：同一套命名、同一套字符类型校验、同一套空态文案（至少补一句「请输入营地ID」而不是只置灰）。</li>
+      <li><b>把「平台代发」的唯一性说明写出来。</b>交易类型只有一项仍要求用户点选一次，建议默认选中或直接标注「当前仅支持平台代发」。</li>
+      <li><b>补暂存。</b>至少在本页 <code>sessionStorage</code> 缓存输入，刷新后回填并提示「已恢复上次填写」——这是三家都没做、而 7881 最需要的一处（它的表单最长、跳转最多）。</li>
+    </ol>
+
+    <h3>竞品可借鉴 / 需规避</h3>
+    <table>
+      <thead><tr><th>对象</th><th>可借鉴</th><th>需规避</th></tr></thead>
+      <tbody>
+        <tr><td>盼之</td><td>校验文案分场景（空值 vs 格式非法用不同句子），且都是行内红字、不打断输入；表单一屏可扫完</td><td>长度静默截断、无字数提示；「授权上号」白底红字权重过低，主动作不明显；授权失败直接 404 并丢表单</td></tr>
+        <tr><td>螃蟹</td><td>CTA 固定底部、表单独立滚动，移动端骨架最稳；登录与注册合一、验证码单通道，准入最短</td><td>首页没有卖号 Tab，卖号入口藏在「我的」之后；未登录时卖号页只给空壳，不解释「为什么是空的」</td></tr>
+        <tr><td>7881（自查）</td><td>游戏宫格 + 步骤化发布适合多游戏复用；「已成功发布账号数」等社会证明密度高</td><td>连续两处「点了没反应」；掌瓦号无校验即发请求；两栏布局在 440px 宽度下浪费 60% 竖向空间</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>覆盖与受阻</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制（覆盖度）</div><div class="scores"><span>7881<b class="mid">3.4</b></span><span>盼之<b class="mid">3.6</b></span><span>螃蟹<b class="low">1.6</b></span></div><p>7881 首次覆盖到全部前置层级但未进入填单页；盼之覆盖准入前全部字段；螃蟹因未登录只覆盖入口与登录页。</p></div>
+
+    <table>
+      <thead><tr><th>环节</th><th>7881</th><th>盼之</th><th>螃蟹</th></tr></thead>
+      <tbody>
+        <tr><td>入口层级</td><td><span class="pill green">完成</span> 一级 Tab + 5 步</td><td><span class="pill green">完成</span> 2 步</td><td><span class="pill orange">部分</span> 首页无卖号 Tab</td></tr>
+        <tr><td>准入</td><td><span class="pill green">完成</span> 营地ID / 扫码 / 掌瓦号三支</td><td><span class="pill green">完成</span> 扫码授权</td><td><span class="pill red">受阻</span> 未登录</td></tr>
+        <tr><td>填单字段</td><td><span class="pill red">受阻</span> 准入无响应，仅见空容器</td><td><span class="pill orange">部分</span> 授权前 4 字段</td><td><span class="pill red">受阻</span> 表单不渲染</td></tr>
+        <tr><td>校验</td><td><span class="pill orange">部分</span> 准入层校验</td><td><span class="pill green">完成</span> 空/非法/长度</td><td><span class="pill red">受阻</span></td></tr>
+        <tr><td>逆流程</td><td><span class="pill orange">部分</span> 返回/刷新/直达</td><td><span class="pill orange">部分</span> 返回/刷新/草稿键</td><td><span class="pill red">受阻</span></td></tr>
+        <tr><td>视觉</td><td><span class="pill green">完成</span></td><td><span class="pill green">完成</span></td><td><span class="pill orange">部分</span> 仅首页/空壳</td></tr>
+      </tbody>
+    </table>
+
+    <h3>受阻项与恢复条件</h3>
+    <ol>
+      <li><b>螃蟹未登录</b>（<code>localStorage.user.userInfo</code> 为空，<code>noLoginBusinessKey</code> 有值）。恢复条件：用户在既有标签页内手动完成验证码登录，无需我方介入。</li>
+      <li><b>7881 填单页不可达</b>。恢复条件：准入接口恢复返回，或提供可用的营地ID / 掌瓦号；在此之前 account-info 的 12 项字段无法采集。</li>
+      <li><b>盼之价格与费率不可达</b>。恢复条件：合法账号完成 QQ 扫码授权（前轮授权后 404，本轮未重试）。</li>
+      <li><b>超自然行动组</b>：7881 无该游戏；盼之游戏列表图标未加载，未能验证是否支持；螃蟹首页有入口但未登录。</li>
+    </ol>
+    <div class="warn"><b>合规声明</b>：本轮 0 次点击最终发布按钮、0 下单、0 支付、0 扫码、0 登录、0 提交；写请求全部在 CDP 层拦截，命中即 <code>failRequest</code>，共 abort 3 条：1 条真实写请求（7881 <code>quick-pub/by-id/roles/task</code>）+ 2 条误拦的读接口（<code>publish-game-search</code>、<code>goods/publish/flow/shot</code>，已加入白名单）。未修改视口、未新开标签页。</div>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>证据索引</h2>
+<div class="eval"><div class="eval-h">本页评价 · 5 分制（证据完整度）</div><div class="scores"><span>7881<b class="high">4.6</b></span><span>盼之<b class="high">4.4</b></span><span>螃蟹<b class="mid">3.8</b></span></div><p>24 张截图全部可按「轮次-平台-序号-场景」回溯到对应标签页与采集时间；螃蟹因受阻只有 3 张。</p></div>
+    <table>
+      <thead><tr><th>编号</th><th>文件</th><th>对应结论</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>v15-7881-15-home.png</td><td>7881 一级 Tab「我要卖」</td></tr>
+        <tr><td>02</td><td>v15-7881-01-sell-home.png</td><td>我要卖页 10 款游戏，无超自然行动组</td></tr>
+        <tr><td>03</td><td>v15-7881-02-publish-entry.png</td><td>发布页三步骤布局</td></tr>
+        <tr><td>04</td><td>v15-7881-03-carrier-selected.png</td><td>选运营商后右列变交易类型</td></tr>
+        <tr><td>05</td><td>v15-7881-04-carrier-qq.png</td><td>运营商=安卓QQ 状态</td></tr>
+        <tr><td>06</td><td>v15-7881-05-yingdi-gate.png</td><td>王者荣耀营地ID 准入页与空态按钮</td></tr>
+        <tr><td>07</td><td>v15-7881-06-supplement.png</td><td>直达 new-publish/index 的「补充信息」</td></tr>
+        <tr><td>08</td><td>v15-7881-07-account-info.png</td><td>直达 account-info 空表单</td></tr>
+        <tr><td>09</td><td>v15-7881-08-valorant-entry.png</td><td>无畏契约发布入口（游戏区/服务器）</td></tr>
+        <tr><td>10</td><td>v15-7881-09-valorant-publish-entry.png</td><td>无畏契约步骤与运营商命名</td></tr>
+        <tr><td>11</td><td>v15-7881-10-valorant-gate.png</td><td>QQ 扫码页：占位二维码 + 0NaN:0NaN</td></tr>
+        <tr><td>12</td><td>v15-7881-11-valorant-noscan-error.png</td><td>未扫码点「获取账号信息」无反馈</td></tr>
+        <tr><td>13</td><td>v15-7881-12-valorant-wechat-gate.png</td><td>微信分支仍展示 QQ 操作步骤</td></tr>
+        <tr><td>14</td><td>v15-7881-13-yingdi-empty.png</td><td>准入页空输入态</td></tr>
+        <tr><td>15</td><td>v15-7881-14-zhangwa-invalid.png</td><td>掌瓦号 abc 放行并发起任务请求</td></tr>
+        <tr><td>16</td><td>v15-pz-01-sell-home.png</td><td>盼之 /sell 首页</td></tr>
+        <tr><td>17</td><td>v15-pz-02-release-form.png</td><td>盼之 releaseV2 表单首屏</td></tr>
+        <tr><td>18</td><td>v15-pz-03-form-full.png</td><td>盼之四字段完整展开</td></tr>
+        <tr><td>19</td><td>v15-pz-04-input-456.png</td><td>输入 456 无即时提示</td></tr>
+        <tr><td>20</td><td>v15-pz-05-empty-error.png</td><td>空值行内「请输入游戏账号」</td></tr>
+        <tr><td>21</td><td>v15-pz-06-qq-invalid.png</td><td>「请填写正确的QQ账号」</td></tr>
+        <tr><td>22</td><td>v15-pxb-01-sell-form.png</td><td>螃蟹卖号页空壳 + 橙色 CTA</td></tr>
+        <tr><td>23</td><td>v15-pxb-02-login-gate.png</td><td>螃蟹登录准入页</td></tr>
+        <tr><td>24</td><td>v15-pxb-03-home.png</td><td>螃蟹首页（无卖号 Tab）</td></tr>
+        <tr><td>合计</td><td>—</td><td>本轮共 24 张（7881 15 / 盼之 6 / 螃蟹 3），正文引用 21 张</td></tr>
+      </tbody>
+    </table>
+    <p class="note">全部截图均为 440×956 原始视口（DPR 3）直接截取，未做设备模拟、未缩放、未裁剪合成；页面内如含手机号/账号等信息已按前序规范脱敏，本轮截图仅含占位与测试值（<code>456</code>、<code>abc</code>）。</p>
+  </section>
+
+  <footer>
+    游戏账号交易 · 移动端发布流程竞品分析 · 2026-11-30 · 第十四轮（v1.6）<br>
+    采集窗口 09:27–09:52 CST · 0 发布 / 0 下单 / 0 支付 · 结果仅代表本轮可见页面
+  </footer>
+</main>
+<script>
+  (function(){
+    const links = [...document.querySelectorAll('#toc a')];
+    const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function onScroll(){
+      const y = window.scrollY + 120;
+      let idx = 0;
+      secs.forEach((s,i)=>{ if(s.offsetTop <= y) idx = i; });
+      links.forEach((a,i)=>a.classList.toggle('active', i===idx));
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+</body>
+</html>
